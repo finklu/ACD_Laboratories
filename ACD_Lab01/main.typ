@@ -7,8 +7,8 @@
 
 #show: doc => fhj-iee-template(
   // Metadata
-  title: "Laboratory Exercise Title",
-  subtitle: "Optional Subtitle",
+  title: "Active Band Pass Filter",
+  subtitle: "Analog Circuit Design",
   authors: (
     "Lucas Fink",
   ),
@@ -20,9 +20,9 @@
   // date: datetime(year: 2026, month: 10, day: 16),
 
   // Toggle optional report chapters (Order: Resources -> Instruments -> AI Usage -> Signatures -> Appendix)
-  show-resources: false,
+  show-resources: true,
   show-instruments: true,
-  show-ai-usage: true,
+  show-ai-usage: false,
   show-appendix: true,
 
   doc,
