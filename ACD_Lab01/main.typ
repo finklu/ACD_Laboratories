@@ -20,7 +20,7 @@
   // date: datetime(year: 2026, month: 10, day: 16),
 
   // Toggle optional report chapters (Order: Resources -> Instruments -> AI Usage -> Signatures -> Appendix)
-  show-resources: true,
+  show-resources: false,
   show-instruments: true,
   show-ai-usage: false,
   show-appendix: true,

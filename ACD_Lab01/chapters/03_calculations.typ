@@ -74,3 +74,104 @@ $ R_2 = Q_i / (upright(pi) f_"r1" C), quad R_1 = R_2 / (2 |H_"r"|), quad R_3 = (
 $ R_5 = Q_i / (upright(pi) f_"r2" C), quad R_4 = R_5 / (2 |H_"r"|), quad R_6 = (|H_"r"| R_4) / (2 Q_i^2 - |H_"r"|) $ <eq:res_stage2>
 #pagebreak()
 
+=== Dimensioning Results <sec:calc_results>
+
+Evaluating @eq:alpha_eq to @eq:res_stage2 yields the staggered-tuning parameters summarized in @tab:filter_params, the exact versus selected E24 ($1%$) resistor values in @tab:resistor_values and the recalculated frequencies in @tab:e24_frequencies.
+
+#figure(
+  stack(
+    dir: ttb,
+    spacing: 4pt,
+    text(size: 10pt, table(
+      columns: (1.55fr, 0.85fr, 0.85fr, 0.85fr, 0.85fr, 0.8fr, 1.05fr, 1.05fr),
+      align: (left, right, right, right, right, right, right, right),
+      stroke: 0.5pt + luma(180),
+      fill: (_, row) => if row == 0 { luma(230) } else if calc.odd(row) { luma(250) } else { none },
+      inset: 5pt,
+      table.header(
+        [*Filter Type*],
+        align(center)[$a_1$],
+        align(center)[$b_1$],
+        align(center)[$alpha$],
+        align(center)[$Q_i$],
+        align(center)[$H_"r"$],
+        align(center)[$f_"r1" \/ "Hz"$],
+        align(center)[$f_"r2" \/ "Hz"$],
+      ),
+      table.hline(y: 1, stroke: 0.8pt + black),
+      [Butterworth], [1.4142], [1.0000], [1.0796], [6.557], [4.485], [4282.03], [4991.20],
+      table.hline(y: 2, stroke: 0.8pt + luma(120)),
+      [Chebyshev ($1 "dB"$)], [1.3022], [1.5515], [1.0768], [11.046], [6.066], [4293.16], [4978.27],
+    )),
+    align(left, text(size: 9pt)[
+      Notes: Using specifications from @tab:filter_specs. Realizability condition $2 Q_i^2 > H_"r"$ is fulfilled for both filters ($85.99 > 4.49$ and $244.05 > 6.07$).
+    ]),
+  ),
+  kind: table,
+  caption: [Calculated prototype coefficients and staggered-tuning parameters for Butterworth and Chebyshev ($1 "dB"$) filter],
+) <tab:filter_params>
+
+#figure(
+  stack(
+    dir: ttb,
+    spacing: 4pt,
+    text(size: 10pt, table(
+      columns: (0.75fr, 1.1fr, 0.9fr, 0.85fr, 1.1fr, 0.9fr, 0.85fr),
+      align: (center, right, right, right, right, right, right),
+      stroke: 0.5pt + luma(180),
+      fill: (_, row) => if row < 2 { luma(230) } else if calc.odd(row) { luma(250) } else { none },
+      inset: 5pt,
+      table.vline(x: 1, stroke: 0.8pt + luma(100)),
+      table.vline(x: 4, stroke: 1.5pt + black),
+      table.header(
+        table.cell(rowspan: 2, align: center + horizon)[*Comp.*],
+        table.cell(colspan: 3, align: center)[*Butterworth*],
+        table.cell(colspan: 3, align: center)[*Chebyshev ($1 "dB"$)*],
+        align(center)[$R_"calc" \/ upright(Omega)$],
+        align(center)[$R_"E24" \/ upright(Omega)$],
+        align(center)[$delta_R \/ "%"$],
+        align(center)[$R_"calc" \/ upright(Omega)$],
+        align(center)[$R_"E24" \/ upright(Omega)$],
+        align(center)[$delta_R \/ "%"$],
+      ),
+      table.hline(y: 2, stroke: 1pt + black),
+      [$R_1$], [5433.73], [5600], [$+3.06$], [6750.75], [6800], [$+0.73$],
+      [$R_2$], [48743.48], [47000], [$-3.58$], [81902.16], [82000], [$+0.12$],
+      [$R_3$], [299.01], [300], [$+0.33$], [172.08], [180], [$+4.60$],
+      table.hline(y: 5, stroke: 0.8pt + luma(120)),
+      [$R_4$], [4661.68], [4700], [$+0.82$], [5821.72], [5600], [$-3.81$],
+      [$R_5$], [41817.80], [43000], [$+2.83$], [70630.83], [68000], [$-3.72$],
+      [$R_6$], [256.53], [270], [$+5.25$], [148.40], [150], [$+1.08$],
+    )),
+    align(left, text(size: 9pt)[
+      Notes: All filter capacitors are $C_1 = C_2 = C_3 = C_4 = 10 "nF"$ (NP0, $1%$).
+    ]),
+  ),
+  kind: table,
+  caption: [Calculated resistor values, selected E24 ($1%$) standard values and relative deviations for Butterworth and Chebyshev ($1 "dB"$) filter],
+) <tab:resistor_values>
+
+#figure(
+  text(size: 10pt, table(
+    columns: (1.6fr, 1.1fr, 1.1fr, 1.1fr, 1fr, 0.9fr),
+    align: (left, right, right, right, right, right),
+    stroke: 0.5pt + luma(180),
+    fill: (_, row) => if row == 0 { luma(230) } else if calc.odd(row) { luma(250) } else { none },
+    inset: 5pt,
+    table.header(
+      [*Filter Type*],
+      align(center)[$f_"r1,E24" \/ "Hz"$],
+      align(center)[$f_"r2,E24" \/ "Hz"$],
+      align(center)[$f_"0,E24" \/ "Hz"$],
+      align(center)[$Delta f_0 \/ "Hz"$],
+      align(center)[$delta_(f_0) \/ "%"$],
+    ),
+    table.hline(y: 1, stroke: 0.8pt + black),
+    [Butterworth], [4350.53], [4803.23], [4571.28], [$-51.76$], [$-1.12$],
+    table.hline(y: 2, stroke: 0.8pt + luma(120)),
+    [Chebyshev ($1 "dB"$)], [4197.11], [5049.63], [4603.68], [$-19.36$], [$-0.42$],
+  )),
+  kind: table,
+  caption: [Recalculated resonant and center frequencies using selected E24 resistors],
+) <tab:e24_frequencies>
+

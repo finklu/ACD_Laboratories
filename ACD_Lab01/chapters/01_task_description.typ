@@ -1,61 +1,33 @@
 #import "../helpers/lib.typ": *
 
-// ==========================================================
-// LOCAL HELPERS FOR REPORT PREPARATION (PLACEHOLDERS)
-// ==========================================================
+= Task Description <sec:task_description>
 
-#let fig-placeholder(title, notes: none, height: 6.5cm) = rect(
-  width: 100%,
-  height: height,
-  fill: luma(248),
-  stroke: (paint: luma(150), thickness: 0.8pt, dash: "dashed"),
-  radius: 3pt,
-  inset: 12pt,
-  align(center + horizon)[
-    #stack(
-      dir: ttb,
-      spacing: 6pt,
-      text(weight: "bold", fill: luma(70))[Placeholder: #title],
-      ..if notes != none {
-        (text(size: 9pt, fill: luma(105))[#notes],)
-      } else { () },
-    )
-  ],
-)
+This laboratory exercise covers the design, simulation, hardware implementation, and experimental characterization of a 2#super[nd]-order active band-pass filter in both Butterworth and $1 "dB"$ passband-ripple Chebyshev variants. Using a dual LM4562 operational amplifier, each filter is realized by cascading two staggered-tuned 1#super[st]-order multi-feedback (MFB) stages to meet the target specifications in @tab:filter_specs.
 
-#let prep-note(title, body) = block(
-  width: 100%,
-  fill: rgb(250, 250, 252),
-  stroke: (left: 3pt + luma(140), rest: 0.4pt + luma(210)),
-  radius: 2pt,
-  inset: 10pt,
-  [
-    #text(weight: "bold", size: 10pt, fill: luma(60))[#title]
-
-    #set text(size: 10pt, fill: luma(70))
-    #set par(spacing: 8pt)
-    #body
-  ],
-)
-
-= Task Description
-
-The objective of this laboratory exercise is to 
-
-
+First, the manual derivation of the single-stage MFB transfer function and component dimensioning (solving for the detuning factor $alpha$) using E24 $1%$ resistors and $10 "nF"$ NP0 ($1%$) capacitors needs to be done. This is followed by PSpice verification with transient (sinusoidal and unit step), AC frequency, output noise (spectral density and integrated total noise) and Monte Carlo tolerance analysis ($3 "dB"$ bandwidth, center frequency and gain variation). The magnitude and phase frequency response, center-frequency passband gain, $-3 "dB"$ corner frequencies and step response are measured are measured on the assembled circuit and compared against the simulation results.
 
 #figure(
-  table(
-    columns: (1.5fr, 0.7fr, 1.5fr, 1fr),
-    align: (left, center, left, right),
-    stroke: 0.5pt + luma(180),
-    fill: (_, row) => if row == 0 { luma(230) } else if calc.odd(row) { luma(250) } else { none },
-    inset: 6pt,
-    table.header(
-
+  stack(
+    dir: ttb,
+    spacing: 4pt,
+    table(
+      columns: (1.4fr, 0.8fr, 1.2fr, 1.2fr, 0.8fr),
+      align: (left, right, right, right, right),
+      stroke: 0.5pt + luma(180),
+      fill: (_, row) => if row == 0 { luma(230) } else if calc.odd(row) { luma(250) } else { none },
+      inset: 6pt,
+      table.header(
+        [*Filter Type*],
+        align(center)[$G \/ "dB"$],
+        align(center)[$f_l \/ "Hz"$],
+        align(center)[$f_u \/ "Hz"$],
+        align(center)[$B \/ "Hz"$],
+      ),
+      table.hline(y: 1, stroke: 0.8pt + black),
+      [Butterworth], [20], [$4150$], [$5150$], [1000],
+      [Chebyshev ($1 "dB"$)], [20], [$4150$], [$5150$], [1000],
     ),
-  
   ),
-  caption: [],
+  kind: table,
+  caption: [Target specifications of the 2#super[nd]-order active band-pass filter with ],
 ) <tab:filter_specs>
-
