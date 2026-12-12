@@ -1,0 +1,76 @@
+#import "../helpers/lib.typ": *
+
+= Formulas and Calculations <sec:calculations>
+
+== Single-Stage Transfer Function Derivation
+
+Applying Kirchhoff's current law to the OpAmp inverting input and the feedback node of the MFB topology yields the transfer functions of Stage 1 and equally for Stage 2. $C_1 = C_2 = C_3 = C_4$ is assumed.
+$ H_1(s) = U_"out"' / U_"in" = -((R_2 R_3) / (R_1 + R_3) s C) / (1 + s 2 C (R_1 R_3) / (R_1 + R_3) + s^2 C^2 (R_1 R_2 R_3) / (R_1 + R_3)) $ <eq:tf_stage1>
+$ H_2(s) = U_"out" / (U_"out"') = -((R_5 R_6) / (R_4 + R_6) s C) / (1 + s 2 C (R_4 R_6) / (R_4 + R_6) + s^2 C^2 (R_4 R_5 R_6) / (R_4 + R_6)) $ <eq:tf_stage2>
+
+== Filter Dimensioning and Component Selection
+
+=== Filter Coefficients
+Both filter types are derived from the general second-order normalized low-pass prototype and its squared magnitude response:
+
+$ H_"LP" (P) = frac(H_0, 1 + a_1 P + b_1 P^2) $
+
+$ |H_"LP" (j Omega)|^2 = frac(H_0^2, (1 - b_1 Omega^2)^2 + a_1^2 Omega^2) = frac(H_0^2, 1 + (a_1^2 - 2 b_1) Omega^2 + b_1^2 Omega^4) $
+
+==== Butterworth
+A maximally flat response depends on the highest frequency power. Setting the filter order to two gives:
+
+$ |H(j Omega)|^2 = frac(H_0^2, 1 + Omega^(2 n)) = frac(H_0^2, 1 + Omega^4) $
+
+Comparing denominator coefficients with the general squared magnitude response yields the normalized Butterworth coefficients:
+
+$ b_1^2 = 1 ==> b_1 = 1 $
+
+$ a_1^2 - 2 b_1 = 0 ==> a_1 = sqrt(2) approx 1.4142 $
+
+==== Chebyshev (1 dB Passband Ripple)
+The Chebyshev magnitude response is defined using the ripple factor and the second-order Chebyshev polynomial. For an even order of two the passband minimum equals the nominal gain:
+
+$ |H(j Omega)|^2 = frac(k H_0^2, 1 + epsilon^2 T_2^2(Omega)), wide T_2(Omega) = 2 Omega^2 - 1, wide k = 1 + epsilon^2 $
+
+For a passband ripple of one decibel, the ripple factor is calculated first:
+
+$ epsilon^2 = 10^(1 / 10) - 1 approx 0.25893, wide k = 1 + epsilon^2 approx 1.25893 $
+
+Expanding the squared polynomial and dividing numerator and denominator by the scaling factor gives:
+
+$ |H(j Omega)|^2 = frac(H_0^2, 1 - frac(4 epsilon^2, 1 + epsilon^2) Omega^2 + frac(4 epsilon^2, 1 + epsilon^2) Omega^4) $
+
+Comparing coefficients with the general squared magnitude denominator yields the unnormalized coefficients:
+
+$ (b_1')^2 = frac(4 epsilon^2, 1 + epsilon^2) approx 0.82269 ==> b_1' approx 0.90702 $
+
+$ (a_1')^2 - 2 b_1' = -(b_1')^2 ==> a_1' = sqrt(2 b_1' - (b_1')^2) approx 0.99567 $
+
+Because the unnormalized response ends the ripple band rather than reaching the three-decibel cutoff at unity frequency, the frequency axis is scaled to enforce half-power gain at unity:
+
+$ 1 - (b_1')^2 k_f^2 + (b_1')^2 k_f^4 = 2 $
+
+$ k_f^2 = frac(1 + sqrt(1 + frac(4, (b_1')^2)), 2) approx 1.7106 ==> k_f approx 1.3079 $
+
+Applying this frequency scaling to the unnormalized prototype produces the final three-decibel-normalized Chebyshev coefficients:
+
+$ a_1 = k_f dot a_1' approx 1.3022, wide b_1 = k_f^2 dot b_1' approx 1.5515 $
+
+=== Staggered-Tuning Parameters:
+Applying the low-pass to band-pass frequency transformation to the second-order prototype produces the fourth-order band pass transfer function
+$ H_"BP" (P) = frac(frac(H_0, b_1) (Delta omega_n)^2 P^2, 1 + frac(a_1, b_1) Delta omega_n P + (2 + frac((Delta omega_n)^2, b_1)) P^2 + frac(a_1, b_1) Delta omega_n P^3 + P^4) $
+Factoring this transfer function into two cascaded, detuned first-order stages and comparing denominator coefficients yields a quadratic equation for the detuning factor
+:
+ $x = alpha + 1 \/ alpha$:
+$ x^4 - (4 + (Delta omega_"n"^2) / b_1) x^2 + ((a_1 Delta omega_"n") / b_1)^2 = 0, quad alpha = (x plus.minus sqrt(x^2 - 4)) / 2 $ <eq:alpha_eq>
+
+Selecting a real solution for $alpha$ gives the equal stage quality factor $Q_i$, stage midband gain $H_"r"$, and staggered resonant frequencies $f_"r1"$ and $f_"r2"$:
+$ Q_i = ((1 + alpha^2) b_1) / (alpha a_1 Delta omega_"n"), quad H_"r" = Q_i Delta omega_"n" sqrt(H_0 / b_1), quad f_"r1" = f_0 / alpha, quad f_"r2" = alpha f_0 $ <eq:stage_params>
+
+=== Resistor Equations
+ Performing coefficient comparison between @eq:tf_stage1 and @eq:tf_stage2 with the standard 1#super[st]-order band-pass transfer function $H(s)$ gives the resistor equations.
+$ R_2 = Q_i / (upright(pi) f_"r1" C), quad R_1 = R_2 / (2 |H_"r"|), quad R_3 = (|H_"r"| R_1) / (2 Q_i^2 - |H_"r"|) $ <eq:res_stage1>
+$ R_5 = Q_i / (upright(pi) f_"r2" C), quad R_4 = R_5 / (2 |H_"r"|), quad R_6 = (|H_"r"| R_4) / (2 Q_i^2 - |H_"r"|) $ <eq:res_stage2>
+#pagebreak()
+

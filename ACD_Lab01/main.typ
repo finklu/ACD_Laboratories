@@ -31,5 +31,10 @@
 #import "@preview/lilaq:0.6.0" as lq
 #import "@preview/zap:0.6.0"
 
-// Main Exercise Chapters (1.1 Task, 1.2 Schematic, 1.3 Formulas, 1.4 Tables, 1.5 Diagrams, 1.6 Discussion)
-#include "chapters/report.typ"
+// Main Exercise Chapters
+#include "chapters/01_task_description.typ"
+#include "chapters/02_schematic.typ"
+#include "chapters/03_calculations.typ"
+#include "chapters/04_tables.typ"
+#include "chapters/05_diagrams.typ"
+#include "chapters/06_discussion.typ"

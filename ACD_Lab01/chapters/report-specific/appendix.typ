@@ -15,25 +15,9 @@ Example: Include MATLAB source code listing
 
 == Hand Calculations and Transfer Function Derivation <sec:appendix_calculations>
 
-#block(
-  width: 100%,
-  fill: luma(248),
-  stroke: (paint: luma(150), thickness: 0.8pt, dash: "dashed"),
-  radius: 3pt,
-  inset: 12pt,
-  align(center)[
-    #stack(
-      dir: ttb,
-      spacing: 6pt,
-      text(weight: "bold", fill: luma(70))[Optional Placeholder: Detailed Handwritten Derivation & Dimensioning],
-      text(size: 9pt, fill: luma(105))[
-        If the step-by-step handwritten derivation of the MFB single-stage transfer function and component dimensioning
-        is too lengthy for @sec:calculations, embed the scanned pages here using `#embed-pdf(...)`.
-        Remove this subsection if the complete calculation is already presented in @sec:calculations.
-      ],
-    )
-  ],
-)
+#embed-pdf("/assets/files/ACD_Lab01_2ndOrderBandPass_Derivation_pages.pdf", pages: 6, title: none)
+
+#pagebreak(weak: true)
 
 == Complete Frequency Response Measurement Data <sec:appendix_measurements>
 
