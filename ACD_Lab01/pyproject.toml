@@ -1,0 +1,13 @@
+[project]
+name = "acd-lab01-plots"
+version = "0.1.0"
+description = "PSpice simulation and measurement plotting notebook for ACD Lab 01"
+requires-python = ">=3.11"
+dependencies = [
+    "ipykernel>=6.29",
+    "matplotlib>=3.9",
+    "nbconvert>=7.16",
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "scienceplots>=2.1",
+]
