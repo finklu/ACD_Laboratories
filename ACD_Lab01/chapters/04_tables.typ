@@ -1,7 +1,7 @@
 #import "../helpers/lib.typ": *
 
 = Tables with Measurement Results <sec:tables>
-
+/*
 #prep-note(
   "Report Preparation Notes (Guideline Section 1.4)",
   [
@@ -11,43 +11,57 @@
     - If the full Bode frequency sweep table is too extensive for this section, keep key summary points here and move the complete dataset to @sec:appendix_measurements.
   ],
 )
-
+*/
 The frequency response measurement results of the 2#super[nd]-order active band-pass filter are recorded in @tab:freq_response. Key filter parameters extracted from specification, PSpice simulation, and laboratory measurement are summarized in @tab:key_parameters.
 
 #figure(
   stack(
     dir: ttb,
     spacing: 4pt,
-    table(
-      columns: (1fr, 1.1fr, 1.1fr, 1fr, 1fr, 1fr, 1fr),
-      align: (right, right, right, right, right, right, right),
+    text(size: 10pt, table(
+      columns: (1fr, 1.1fr, 0.9fr, 0.85fr, 1.1fr, 0.9fr, 0.85fr),
+      align: right,
       stroke: 0.5pt + luma(180),
-      fill: (_, row) => if row < 2 { luma(230) } else if calc.odd(row) { luma(250) } else { none },
-      inset: 6pt,
-      table.vline(x: 2, stroke: 1.5pt + black),
-      table.vline(x: 5, stroke: 1.5pt + black),
+      fill: (_, row) => if row < 3 { luma(230) } else if calc.even(row) { luma(250) } else { none },
+      inset: 5pt,
+      table.vline(x: 1, stroke: 1.5pt + black),
+      table.vline(x: 4, stroke: 1.2pt + black),
       table.header(
-        table.cell(colspan: 2, align: center)[*adjusted*],
-        table.cell(colspan: 3, align: center)[*measured*],
-        table.cell(colspan: 2, align: center)[*calculated*],
+        table.cell(rowspan: 2, align: center + horizon)[*adjusted*],
+        table.cell(colspan: 6, align: center)[*measured*],
+        table.cell(colspan: 3, align: center)[*Butterworth*],
+        table.cell(colspan: 3, align: center)[*Chebyshev ($1 "dB"$)*],
         align(center)[$f \/ "Hz"$],
-        align(center)[$U_"in(pp)" \/ "mV"$#super[1)]],
         align(center)[$U_"out(pp)" \/ "V"$],
-        align(center)[$G_"meas" \/ "dB"$],
+        align(center)[$G \/ "dB"$],
         align(center)[$phi \/ degree$],
-        align(center)[$G_"calc" \/ "dB"$],
-        align(center)[$Delta G \/ "dB"$],
+        align(center)[$U_"out(pp)" \/ "V"$],
+        align(center)[$G \/ "dB"$],
+        align(center)[$phi \/ degree$],
       ),
-      table.hline(y: 2, stroke: 1pt + black),
+      table.hline(y: 3, stroke: 1pt + black),
       [--], [--], [--], [--], [--], [--], [--],
       [--], [--], [--], [--], [--], [--], [--],
       [--], [--], [--], [--], [--], [--], [--],
       [--], [--], [--], [--], [--], [--], [--],
-    ),
-    align(left, text(size: 9pt)[Notes: 1) DC-Offset = $0 "V"$ (sine wave excitation). Complete frequency sweep data can be placed in @sec:appendix_measurements if required.]),
+      [--], [--], [--], [--], [--], [--], [--],
+      [--], [--], [--], [--], [--], [--], [--],
+      [--], [--], [--], [--], [--], [--], [--],
+      [--], [--], [--], [--], [--], [--], [--],
+      [--], [--], [3], [--], [--], [--], [--],
+      [--], [--], [--], [--], [--], [--], [--],
+      [--], [--], [--], [--], [--], [--], [--],
+      [--], [--], [--], [--], [--], [--], [--],
+      [--], [--], [--], [--], [--], [--], [--],
+      [--], [--], [--], [--], [--], [--], [--],
+      [--], [--], [--], [--], [--], [--], [--],
+      [--], [--], [--], [--], [--], [--], [--],
+      [--], [--], [--], [--], [--], [--], [--],
+    )),
+    align(left, text(size: 9pt)[Notes: DC-Offset = $0 "V"$ ]),
   ),
   kind: table,
-  caption: [Frequency response measurement results ($U_"CC" = +5 "V"$, $U_"EE" = -5 "V"$, $T_"A" = 25 degree "C"$).],
+  caption: [Frequency response measurement results ($V_"CC" = +5 "V"$, $V_"EE" = -5 "V"$, $hat(u)_"in" = 100 "mV"$).],
 ) <tab:freq_response>
 
 #figure(
@@ -71,5 +85,5 @@ The frequency response measurement results of the 2#super[nd]-order active band-
     [Bandwidth $B \/ "Hz"$], [--], [--], [--], [--],
   ),
   kind: table,
-  caption: [Comparison of specified, simulated, and measured key band-pass filter parameters ($U_"CC" = +5 "V"$, $U_"EE" = -5 "V"$).],
+  caption: [Comparison of specified, simulated, and measured key band-pass filter parameters],
 ) <tab:key_parameters>
