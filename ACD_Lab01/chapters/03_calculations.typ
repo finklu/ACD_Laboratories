@@ -76,7 +76,7 @@ $ R_5 = Q_i / (upright(pi) f_"r2" C), quad R_4 = R_5 / (2 |H_"r"|), quad R_6 = (
 
 === Dimensioning Results <sec:calc_results>
 
-Evaluating @eq:alpha_eq to @eq:res_stage2 yields the staggered-tuning parameters summarized in @tab:filter_params, the exact versus selected E24 ($1%$) resistor values in @tab:resistor_values and the recalculated frequencies in @tab:e24_frequencies.
+Evaluating @eq:alpha_eq to @eq:res_stage2 yields the staggered-tuning parameters summarized in @tab:filter_params, the exact versus selected E24 resistor values in @tab:resistor_values and the recalculated frequencies in @tab:e24_frequencies.
 
 #figure(
   stack(
@@ -148,7 +148,7 @@ Evaluating @eq:alpha_eq to @eq:res_stage2 yields the staggered-tuning parameters
     ]),
   ),
   kind: table,
-  caption: [Calculated resistor values, selected E24 ($1%$) standard values and relative deviations for Butterworth and Chebyshev ($1 "dB"$) filter],
+  caption: [Calculated resistor values, selected E24 standard values and relative deviations for Butterworth and Chebyshev ($1 "dB"$) filter],
 ) <tab:resistor_values>
 
 #figure(

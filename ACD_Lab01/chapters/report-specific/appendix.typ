@@ -23,10 +23,10 @@ Example: Include MATLAB source code listing
 
 #[
   #show figure.where(kind: raw): set block(breakable: true)
-  #show raw.where(block: true): set text(size: 8pt)
+  #show raw.where(block: true): set text(size: 7pt)
   #figure(
     raw(read("/assets/src/Filter_Calculator.m"), lang: "matlab", block: true),
-    caption: [MATLAB script (`Filter_Calculator.m`) for calculating filter coefficients, staggered-tuning parameters, and E24 resistor values.],
+    caption: [MATLAB script for calculating filter coefficients, staggered-tuning parameters and E24 resistor values],
   ) <lst:filter_calculator>
 ]
 

@@ -10,12 +10,12 @@ The simulations are based on the circuits in @fig:schematic_butterworth and @fig
   stack(
     dir: ttb,
     spacing: 4pt,
-    text(size: 10pt, table(
-      columns: (1.15fr, 0.7fr, 1.85fr, 1.45fr),
+    text(size: 9.5pt, table(
+      columns: (1.1fr, 0.65fr, 1.8fr, 1.75fr),
       align: center + horizon,
       stroke: 0.5pt + luma(160),
       fill: (_, row) => if row == 0 { luma(225) } else { none },
-      inset: 6pt,
+      inset: 5pt,
       table.header(
         [*Input Signal*],
         [*Source*],
@@ -33,42 +33,47 @@ The simulations are based on the circuits in @fig:schematic_butterworth and @fig
       [$hat(u)_"in" = 100 "mV"$ \ $f = f_"0,E24" = 4603.68 "Hz"$],
       [Step \ both filters],
       [VPULSE],
-      [$U_1 = 0 "V", quad U_2 = 100 "mV"$ \ $t_"d" = 0.1 "ms", quad t_"r" = 100 "ns"$],
-      table.cell(colspan: 4, fill: luma(240), align: center)[*AC Analysis*],
-      [AC & Noise Sweep \ both filters],
+      [$U_1 = 0 "V", quad U_2 = 100 "mV"$ \ $t_"d" = 0.1 "ms", quad t_"r" = 100 "ns", quad t_"f" = 1 "ns"$ \ $t_"pw" = 100 "ms", quad T = 250 "ms"$],
+      table.cell(colspan: 4, fill: luma(240), align: center)[*AC Sweep Analysis*],
+      [AC Sweep \ both filters],
       [VSIN],
       [$hat(u)_"in" = 1 "V"$],
-      [$f = 1 "kHz"$ to $1 "MHz"$ \ logarithmic \ $1000$ points/decade],
+      [$f = 1 "kHz"$ to $1 "MHz"$ \ logarithmic (decade) \ $1000$ points/decade],
+      table.cell(colspan: 4, fill: luma(240), align: center)[*Noise Analysis*],
+      [Noise Sweep \ both filters],
+      [VSIN],
+      [$hat(u)_"in" = 1 "V"$],
+      [$f = 1 "Hz"$ to $10 "MHz"$ \ log. (decade), $1000$ pts/dec \ Output: V(VOUT\_Butterworth), \ V(VOUT\_Chebychev)],
       table.cell(colspan: 4, fill: luma(240), align: center)[*Monte Carlo Analysis*],
       [AC Sweep \ both filters],
       [VSIN],
       [$hat(u)_"in" = 1 "V"$],
-      [$f = 1 "kHz"$ to $1 "MHz"$ \ $N_"runs" = 100$ \ $R, C$ tolerance: $plus.minus 1%$],
+      [$f = 1 "kHz"$ to $1 "MHz"$ ($1000$ pts/dec) \ $N_"runs" = 100$, Uniform, Seed $= 1$ \  Output: V(VOUT\_Butterworth), \ V(VOUT\_Chebychev)],
     )),
     align(left, text(size: 9pt)[
-      Notes: $U_1, U_2$: step levels; $t_"d", t_"r"$: delay and rise time; $t_"end"$: run time; $Delta t_"max"$: max. step size.
+      Notes: $U_1, U_2$: step levels; $t_"d", t_"r", t_"f", t_"pw", T$: delay, rise, fall, pulse width, and period; $t_"end"$: run time; $Delta t_"max"$: max. step size.
     ]),
   ),
   kind: table,
-  caption: [PSpice excitation sources and simulation settings.],
+  caption: [PSpice simulation settings.],
 ) <tab:pspice_settings>
 
 #figure(
   image("/assets/graphics/simulation/tran_sine.svg", width: 100%),
   kind: image,
-  caption: [Simulated transient response of the Butterworth and Chebyshev active band-pass filters ],
+  caption: [Simulated transient response of the Butterworth and Chebyshev active band-pass filter],
 ) <fig:sim_transient_sine>
 
 #figure(
   image("/assets/graphics/simulation/tran_step.svg", width: 100%),
   kind: image,
-  caption: [Simulated transient step response of the Butterworth and Chebyshev ($1 "dB"$) active band-pass filters],
+  caption: [Simulated transient step response of the Butterworth and Chebyshev ($1 "dB"$) active band-pass filter],
 ) <fig:sim_transient_step>
 
 #figure(
   image("/assets/graphics/simulation/bode_butterworth.svg", width: 100%),
   kind: image,
-  caption: [Simulated Bode diagram of the 2#super[nd]-order Butterworth active band-pass filter.],
+  caption: [Simulated Bode diagram of the 2#super[nd]-order Butterworth active band-pass filter],
 ) <fig:sim_bode_butterworth>
 
 #figure(
