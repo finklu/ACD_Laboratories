@@ -21,4 +21,13 @@ Example: Include MATLAB source code listing
 
 == MATLAB Script for Parameter Calculation <sec:appendix_matlab>
 
+#[
+  #show figure.where(kind: raw): set block(breakable: true)
+  #show raw.where(block: true): set text(size: 8pt)
+  #figure(
+    raw(read("/assets/src/Filter_Calculator.m"), lang: "matlab", block: true),
+    caption: [MATLAB script (`Filter_Calculator.m`) for calculating filter coefficients, staggered-tuning parameters, and E24 resistor values.],
+  ) <lst:filter_calculator>
+]
+
 
