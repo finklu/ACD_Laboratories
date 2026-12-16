@@ -46,5 +46,5 @@
     [--],
     [Recording and evaluating laboratory measurement data (Version: --)],
   ),
-  caption: [Measurement instruments, hardware platforms, and software tools used.],
+  caption: [Measurement instruments, hardware platforms and software tools used],
 ) <tab:instrument_device_list>

@@ -336,6 +336,7 @@ def build_bode_sheet(wb, sheet_name, filter_label):
 
     # Table headers (Guideline 1.4: adjusted | measured | calculated)
     ws.row_dimensions[5].height = 20
+
     ws.row_dimensions[6].height = 22
     ws["A5"] = "adjusted"
     ws.merge_cells("B5:D5")
