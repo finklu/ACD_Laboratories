@@ -14,13 +14,17 @@
       [*Notes*],
     ),
 
-    [Digital Storage Oscilloscope \ _Keysight InfiniiVision DSO-X 3014G_],
-    [--],
+    [Digital Storage Oscilloscope \ _Keysight InfiniiVision DSO-X 3014T_],
+    [MY55120193],
     [Frequency response (Ratio & Phase), passband gain, sine and step response],
 
-    [Dual DC Power Supply \ _Model: --_],
-    [--],
+    [QUAD MODE DUAL Power Supply \ _Model: PL303QMD_],
+    [434390],
     [Symmetric supply $V_"CC" = +5 "V"$, $V_"EE" = -5 "V"$],
+
+    [Frequency Generator \ 33500B Series \ _Keysight Technologies_],
+    [MY52302144],
+    [Solving for $alpha$ and creating Bode plots (Version: R2026b)],
 
     [Circuit Simulation Software \ _Cadence OrCAD PSpice_],
     [--],

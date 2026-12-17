@@ -4,7 +4,7 @@
 
 == Simulation Results <sec:sim_diagrams>
 
-The simulations are based on the circuits in @fig:schematic_butterworth and @fig:schematic_chebyshev. The applied PSpice simulation settings are summarized in @tab:pspice_settings.
+The simulations are based on the circuits in @fig:schematic_butterworth and @fig:schematic_chebyshev. The applied PSpice simulation settings are summarized in @tab:pspice_settings, and the key simulation results are compiled in @tab:sim_results.
 
 #figure(
   stack(
@@ -48,7 +48,7 @@ The simulations are based on the circuits in @fig:schematic_butterworth and @fig
       [AC Sweep \ both filters],
       [VSIN],
       [$hat(u)_"in" = 1 "V"$],
-      [$f = 1 "kHz"$ to $1 "MHz"$ ($1000$ pts/dec) \ $N_"runs" = 100$, Uniform, Seed $= 1$ \  Output: V(VOUT\_Butterworth), \ V(VOUT\_Chebychev)],
+      [$f = 1 "kHz"$ to $1 "MHz"$  #linebreak()  ($1000$ pts/dec) \ $N_"runs" = 100$, Uniform, Seed $= 1$ \  Output: V(VOUT\_Butterworth), \ V(VOUT\_Chebychev)],
     )),
     align(left, text(size: 9pt)[
       Notes: $U_1, U_2$: step levels; $t_"d", t_"r", t_"f", t_"pw", T$: delay, rise, fall, pulse width, and period; $t_"end"$: run time; $Delta t_"max"$: max. step size.
@@ -111,33 +111,43 @@ The simulations are based on the circuits in @fig:schematic_butterworth and @fig
   kind: image,
   caption: [Monte Carlo histograms of the gain variation for Butterworth ($G_"max"$) and Chebyshev ($G(f_0)$) filter],
 ) <fig:sim_mc_gain>
-
+#pagebreak()
 == Measurement Results and Comparison <sec:meas_diagrams>
 
-The combined simulated and measured frequency response is shown in @fig:bode_combined, while the laboratory oscilloscope captures of the passband gain at $f_0$ and the step response are given in @fig:meas_passband_gain and @fig:meas_step_response.
+The combined simulated and measured frequency responses are shown in @fig:bode_combined_butterworth and @fig:bode_combined_chebyshev. The laboratory oscilloscope captures of the passband gain at the center frequency $f_0$ are given in @fig:meas_passband_butterworth and @fig:meas_passband_chebyshev and the corresponding step responses in @fig:meas_step_butterworth and @fig:meas_step_chebyshev.
 
 #figure(
-  fig-placeholder(
-    "{Bode 1} Combined Bode Diagram (Simulated vs. Measured)",
-    height: 9cm,
-  ),
+  image("/assets/graphics/measurement/Bode_butterworth.png", width: 100%),
   kind: image,
-  caption: [Comparison of simulated and measured magnitude and phase frequency responses of the active band-pass filter.],
-) <fig:bode_combined>
+  caption: [Comparison of simulated and measured Bode diagram of the 2#super[nd]-order Butterworth active band-pass filter],
+) <fig:bode_combined_butterworth>
 
 #figure(
-  fig-placeholder(
-    "{Figure 8} Oscilloscope Capture — Passband Gain at Center Frequency",
-  ),
+  image("/assets/graphics/measurement/Bode_chebyshev.png", width: 100%),
   kind: image,
-  caption: [Measured passband input and output waveforms at the center frequency $f_0$.],
-) <fig:meas_passband_gain>
+  caption: [Comparison of simulated and measured Bode diagram of the 2#super[nd]-order Chebyshev ($1 "dB"$ ripple) active band-pass filter],
+) <fig:bode_combined_chebyshev>
 
 #figure(
-  fig-placeholder(
-    "{Figure 9} Oscilloscope Capture — Unit Step Response",
-
-  ),
+  image("/assets/graphics/measurement/butterf0.png", width: 85%),
   kind: image,
-  caption: [Measured step response of the 2#super[nd]-order active band-pass filter.],
-) <fig:meas_step_response>
+  caption: [Measured passband gain of the Butterworth filter at $f_0 approx 4.55 "kHz"$ ($U_"in(pp)" = 100 "mV"$)],
+) <fig:meas_passband_butterworth>
+
+#figure(
+  image("/assets/graphics/measurement/chebyf0.png", width: 85%),
+  kind: image,
+  caption: [Measured passband gain of the Chebyshev ($1 "dB"$) filter at $f_0 approx 4.63 "kHz"$ ($U_"in(pp)" = 100 "mV"$)],
+) <fig:meas_passband_chebyshev>
+
+#figure(
+  image("/assets/graphics/measurement/butterstep.png", width: 85%),
+  kind: image,
+  caption: [Measured step response of the 2#super[nd]-order Butterworth active band-pass filter ($U_"step" = 100 "mV"$, $t_"r" = t_"f" = 10 "ns"$, $f = 100 "Hz"$, $t_"step" = 5 "ms"$)],
+) <fig:meas_step_butterworth>
+
+#figure(
+  image("/assets/graphics/measurement/chebystep.png", width: 85%),
+  kind: image,
+  caption: [Measured step response of the 2#super[nd]-order Chebyshev ($1 "dB"$) active band-pass filter ($U_"step" = 100 "mV"$, $t_"r" = t_"f" = 10 "ns"$, $f = 100 "Hz"$, $t_"step" = 5 "ms"$)],
+) <fig:meas_step_chebyshev>

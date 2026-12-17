@@ -361,9 +361,12 @@
 
   set figure(gap: 1.5em)
 
-  show figure.caption: it => block(width: 100%, align(left, text(
-    [*#it.supplement #it.counter.display(it.numbering):* #it.body],
-  )))
+  show figure.caption: it => block(width: 100%, {
+    set par(justify: false)
+    align(center, text(
+      [*#it.supplement #it.counter.display(it.numbering):* #it.body],
+    ))
+  })
 
   set align(left) // align text left (i.e. no longer centered)
 
