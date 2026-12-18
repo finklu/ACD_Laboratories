@@ -48,7 +48,7 @@ The simulations are based on the circuits in @fig:schematic_butterworth and @fig
       [AC Sweep \ both filters],
       [VSIN],
       [$hat(u)_"in" = 1 "V"$],
-      [$f = 1 "kHz"$ to $1 "MHz"$  #linebreak()  ($1000$ pts/dec) \ $N_"runs" = 100$, Uniform, Seed $= 1$ \  Output: V(VOUT\_Butterworth), \ V(VOUT\_Chebychev)],
+      [$f = 1 "kHz"$ to $1 "MHz"$  #linebreak() ($1000$ pts/dec) \ $N_"runs" = 100$, Uniform, Seed $= 1$ \  Output: V(VOUT\_Butterworth), \ V(VOUT\_Chebychev)],
     )),
     align(left, text(size: 9pt)[
       Notes: $U_1, U_2$: step levels; $t_"d", t_"r", t_"f", t_"pw", T$: delay, rise, fall, pulse width, and period; $t_"end"$: run time; $Delta t_"max"$: max. step size.
